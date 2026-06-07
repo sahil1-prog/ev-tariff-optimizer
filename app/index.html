@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Tariff Optimizer - Agentic AI Dynamic Pricing Console</title>
+    <link rel="stylesheet" href="style.css?v=2.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for premium analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="sidebar">
+            <div>
+                <div class="logo-container">
+                    <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+                    <div class="logo-text-group">
+                        <span class="logo-text">EV OPTIMIZER</span>
+                        <span class="logo-subtitle">Agentic Pricing AI</span>
+                    </div>
+                </div>
+                <nav class="sidebar-menu">
+                    <button class="nav-item active" id="tab-overview-btn" onclick="switchTab('overview')">
+                        <i class="fa-solid fa-gauge"></i> Overview
+                    </button>
+                    <button class="nav-item" id="tab-slides-btn" onclick="switchTab('slides')">
+                        <i class="fa-solid fa-person-chalkboard"></i> Presentation Deck
+                    </button>
+                    <button class="nav-item" id="tab-simulation-btn" onclick="switchTab('simulation')">
+                        <i class="fa-solid fa-chart-line"></i> Simulation Console
+                    </button>
+                    <button class="nav-item" id="tab-insights-btn" onclick="switchTab('insights')">
+                        <i class="fa-solid fa-brain"></i> Model Insights
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="author-badge">
+                    <div class="author-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <div class="author-info">
+                        <span class="author-name">Sahil</span>
+                        <span class="author-role">Society of Business</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content pane viewer -->
+        <main class="main-content">
+            
+            <!-- Pane 1: Dashboard Overview Landing Page -->
+            <section id="pane-overview" class="content-pane active">
+                <h1 class="view-title">Dashboard Overview</h1>
+                <p class="view-subtitle">A self-improving, multi-agent AI system designed to solve grid congestion and charger underutilization.</p>
+                
+                <div class="section-grid">
+                    <!-- Banner -->
+                    <div class="glass-card overview-banner">
+                        <div class="overview-banner-content">
+                            <div class="overview-banner-title">EV Charging Dynamic Tariff Optimization</div>
+                            <div class="overview-banner-desc">
+                                By predicting hourly station occupancy, our system autonomously adjusts tariffs in real-time to shave peaks, fill valleys, and optimize grid reliability.
+                            </div>
+                            <div class="badge-row">
+                                <span class="pill-badge primary"><i class="fa-solid fa-robot"></i> Multi-Agent System</span>
+                                <span class="pill-badge secondary"><i class="fa-solid fa-bolt"></i> Caltech & Shenzhen Datasets</span>
+                                <span class="pill-badge"><i class="fa-solid fa-indian-rupee-sign"></i> Indian Rupee Pricing</span>
+                            </div>
+                        </div>
+                        <div class="overview-banner-visual">
+                            <div class="charging-animation">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- KPIs -->
+                    <div class="kpi-row" style="grid-column: 1/-1;">
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Peak Congestion Shaving</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-circle-down"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-value">-15.42%</div>
+                                <span class="kpi-trend"><i class="fa-solid fa-arrow-down"></i> Peak load decrease</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card blue">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Off-Peak Valley Filling</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-circle-up"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-value">+2.09%</div>
+                                <span class="kpi-trend"><i class="fa-solid fa-arrow-up"></i> Valley utilization increase</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card purple">
+                            <div class="kpi-header">
+                                <span class="kpi-title">UrbanEV Predict R²</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-value">98.68%</div>
+                                <span class="kpi-trend"><i class="fa-solid fa-circle-check"></i> Forecaster occupancy accuracy</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Base Tariff</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-value">₹15.00</div>
+                                <span class="kpi-trend neutral"><i class="fa-solid fa-minus"></i> Price per kWh</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Architecture Diagram -->
+                    <div class="glass-card" style="grid-column: 1/-1;">
+                        <h2>Multi-Agent Communication Workflow</h2>
+                        <div class="arch-diagram-row">
+                            <div class="glass-card arch-agent-card">
+                                <h3><i class="fa-solid fa-brain" style="color: var(--primary-color);"></i> 1. Demand Predictor</h3>
+                                <p>Autonomously forecasts hourly charger occupancy and volume using a LightGBM regressor trained on historical lags.</p>
+                                <div class="arch-io-list">
+                                    <div class="arch-io-item">
+                                        <span class="arch-io-label">Input</span>
+                                        <span class="arch-io-val">Time features, lags, rolling averages</span>
+                                    </div>
+                                    <div class="arch-io-item">
+                                        <span class="arch-io-label">Output</span>
+                                        <span class="arch-io-val">Predicted utilization, occupancy profile</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-card arch-agent-card blue">
+                                <h3><i class="fa-solid fa-tag" style="color: var(--secondary-color);"></i> 2. Tariff Pricing Agent</h3>
+                                <p>Translates forecasted occupancy into optimal surge or discount bounds, calculating elasticity demand response.</p>
+                                <div class="arch-io-list">
+                                    <div class="arch-io-item">
+                                        <span class="arch-io-label">Input</span>
+                                        <span class="arch-io-val">Predicted utilization, Price bounds, ε</span>
+                                    </div>
+                                    <div class="arch-io-item">
+                                        <span class="arch-io-label">Output</span>
+                                        <span class="arch-io-val">Dynamic tariff schedule (₹/kWh)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-card arch-agent-card purple">
+                                <h3><i class="fa-solid fa-arrows-spin" style="color: var(--accent-color);"></i> 3. Monitoring & Learning</h3>
+                                <p>Closed-loop reinforcement supervisor. Observes episode outcomes, tunes elasticity, and updates system parameters.</p>
+                                <div class="arch-io-list">
+                                    <div class="arch-io-item">
+                                        <span class="arch-io-label">Input</span>
+                                        <span class="arch-io-val">Daily revenue, peak congestion shift</span>
+                                    </div>
+                                    <div class="arch-io-item">
+                                        <span class="arch-io-label">Output</span>
+                                        <span class="arch-io-val">Adjusted elasticity (ε) bounds</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pane 2: Presentation Slides Player -->
+            <section id="pane-slides" class="content-pane">
+                <div class="slide-deck-view">
+                    
+                    <div class="slide-controls-top">
+                        <h1 class="view-title">Project Presentation Deck</h1>
+                        <a href="OP26_Analytics_Presentation.pptx" download class="slide-player-btn" id="download-deck-btn">
+                            <i class="fa-solid fa-download"></i> Download PPTX
+                        </a>
+                    </div>
+                    
+                    <!-- Widescreen Presentation Canvas (16:9) -->
+                    <div class="slide-player-canvas" id="slide-viewer">
+                        
+                        <div class="slide-header">
+                            <span class="slide-tracker" id="slide-category">EV TARIFF OPTIMIZATION</span>
+                            <span class="slide-logo"><i class="fa-solid fa-bolt"></i> Society of Business</span>
+                        </div>
+                        
+                        <!-- Slide 1: Cover Slide -->
+                        <div class="slide-body active" id="slide-1">
+                            <div class="cover-layout">
+                                <h1>Agentic AI-Based Dynamic Tariff Optimization</h1>
+                                <h2>For EV Charging Networks Using Large-Scale Charging Data</h2>
+                                <div class="cover-meta" style="margin-top: 2rem;">
+                                    <span class="cover-org">Open Project 2026 Submission by Society of Business</span>
+                                    <span class="cover-author" style="margin-top: 1rem;">Submitted by: Sahil (Enrollment: 23115127)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: The Grid Challenge -->
+                        <div class="slide-body" id="slide-2">
+                            <h1>The Charging Dilemma & Project Scope</h1>
+                            <h2>Balancing Peak Charger Demands and Grid Capacity</h2>
+                            <div class="slide-split-2">
+                                <div class="slide-bullets">
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <div><strong>Grid Stability:</strong> Grid demand spikes overload transformers during business and commute peaks. Flat pricing fails to regulate user behavior.</div>
+                                    </div>
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <div><strong>System Goal:</strong> Build a closed-loop multi-agent pricing system that predicts grid utilization and outputs dynamic tariffs to optimize grid load.</div>
+                                    </div>
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <div><strong>Datasets Utilized:</strong> Caltech ACN workplace sessions (30,000+ sessions) and Shenzhen public grids (24,798 charging piles).</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div class="dilemma-card danger">
+                                        <div class="dilemma-card-title"><i class="fa-solid fa-triangle-exclamation"></i> The Problem: Flat Tariffs</div>
+                                        <div class="dilemma-card-desc">Users charge during peak hours (fixed ₹15/kWh baseline), causing severe charger queue backlogs and local substation strain.</div>
+                                    </div>
+                                    <div class="dilemma-card success">
+                                        <div class="dilemma-card-title"><i class="fa-solid fa-circle-check"></i> The Solution: Dynamic Tariffs</div>
+                                        <div class="dilemma-card-desc">AI Agent surges prices during peaks (up to ₹25/kWh) and discounts valleys (down to ₹10/kWh) to shift load.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3: Multi-Agent AI Framework -->
+                        <div class="slide-body" id="slide-3">
+                            <h1>Multi-Agent AI Architecture</h1>
+                            <h2>Three Specialized Cooperating Systems</h2>
+                            <div class="slide-flex-3">
+                                <div class="dilemma-card" style="border-top: 3px solid var(--primary-color);">
+                                    <div class="dilemma-card-title"><i class="fa-solid fa-brain" style="color: var(--primary-color)"></i> 1. Demand Prediction</div>
+                                    <div class="dilemma-card-desc" style="margin-top: 0.5rem; line-height: 1.6;">
+                                        Uses LightGBM Regressors to predict charging occupancy and volume. Converts utilization to a sigmoid congestion probability.
+                                    </div>
+                                </div>
+                                <div class="dilemma-card" style="border-top: 3px solid var(--secondary-color);">
+                                    <div class="dilemma-card-title"><i class="fa-solid fa-tag" style="color: var(--secondary-color)"></i> 2. Tariff Pricing</div>
+                                    <div class="dilemma-card-desc" style="margin-top: 0.5rem; line-height: 1.6;">
+                                        Determines surge values (>80% utilization) and off-peak discount tariffs (<30% utilization) using predicted grid conditions.
+                                    </div>
+                                </div>
+                                <div class="dilemma-card" style="border-top: 3px solid var(--accent-color);">
+                                    <div class="dilemma-card-title"><i class="fa-solid fa-arrows-spin" style="color: var(--accent-color)"></i> 3. Monitoring Agent</div>
+                                    <div class="dilemma-card-desc" style="margin-top: 0.5rem; line-height: 1.6;">
+                                        Evaluates daily simulation outcomes, adjusts elasticity parameters, and intervenes if revenue drops exceed thresholds.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4: Data Engineering Pipeline -->
+                        <div class="slide-body" id="slide-4">
+                            <h1>Data Preprocessing & Feature Pipeline</h1>
+                            <h2>Reshaping and Aligning Sessions and Grid Matrices</h2>
+                            <div class="slide-split-2">
+                                <div class="pipeline-card">
+                                    <h3><i class="fa-solid fa-broom"></i> Data Preparation Decisions</h3>
+                                    <div class="slide-bullets" style="margin-top: 0.5rem;">
+                                        <div class="slide-bullet"><i class="fa-solid fa-angle-right"></i> <strong>ACN:</strong> Grouped session events into active hourly occupancy.</div>
+                                        <div class="slide-bullet"><i class="fa-solid fa-angle-right"></i> <strong>UrbanEV:</strong> Reshaped 2.13M rows to long format.</div>
+                                        <div class="slide-bullet"><i class="fa-solid fa-angle-right"></i> <strong>Rupee Scaling:</strong> Dynamic prices scaled by factor of 15.0.</div>
+                                    </div>
+                                </div>
+                                <div class="pipeline-card">
+                                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Engineered Features</h3>
+                                    <div class="slide-bullets" style="margin-top: 0.5rem;">
+                                        <div class="slide-bullet"><i class="fa-solid fa-angle-right"></i> <strong>Utilization Rate:</strong> Active load over total charger capacity.</div>
+                                        <div class="slide-bullet"><i class="fa-solid fa-angle-right"></i> <strong>Queue Proxy:</strong> Max(0, Occupancy - Capacity) backlog.</div>
+                                        <div class="slide-bullet"><i class="fa-solid fa-angle-right"></i> <strong>Time-Series Lags:</strong> 1h, 2h, and 24h lags with rolling averages.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5: Exploratory Data Analysis -->
+                        <div class="slide-body" id="slide-5">
+                            <h1>Exploratory Data Analysis Insights</h1>
+                            <h2>Visualizing Peak Grid Demands and Idle Windows</h2>
+                            <div class="slide-split-2">
+                                <div class="slide-bullets">
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-chart-line"></i>
+                                        <div><strong>ACN Caltech:</strong> High weekday peaks (8 AM - 4 PM) as employees charge at work, dropping to zero on weekends.</div>
+                                    </div>
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-chart-area"></i>
+                                        <div><strong>Shenzhen UrbanEV:</strong> Bimodal commute peaks (8-10 AM commute and 6-9 PM return home).</div>
+                                    </div>
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-circle-exclamation"></i>
+                                        <div><strong>Flat Rate Failures:</strong> Inflexible baseline of ₹15/kWh fails to regulate peaks, creating congestion queues.</div>
+                                    </div>
+                                </div>
+                                <div class="pipeline-card" style="height: 200px; display: flex; flex-direction: column; justify-content: space-between;">
+                                    <h3 style="font-size: 0.85rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-eye"></i> Average Occupancy Profile</h3>
+                                    <div class="chart-wrapper" style="height: 140px;">
+                                        <canvas id="slide-eda-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 6: Demand Prediction Accuracy -->
+                        <div class="slide-body" id="slide-6">
+                            <h1>Demand Prediction Accuracy</h1>
+                            <h2>High-Performance Machine Learning Time-Series Forecaster</h2>
+                            <div class="metric-ring-row">
+                                <div class="metric-ring-card">
+                                    <h4>UrbanEV Occupancy</h4>
+                                    <div class="metric-ring-val">98.68%</div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill" style="width: 98.68%"></div></div>
+                                    <span class="metric-ring-desc">R² Validation Score</span>
+                                </div>
+                                <div class="metric-ring-card">
+                                    <h4>UrbanEV Volume</h4>
+                                    <div class="metric-ring-val">91.07%</div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill" style="width: 91.07%"></div></div>
+                                    <span class="metric-ring-desc">R² Validation Score</span>
+                                </div>
+                                <div class="metric-ring-card">
+                                    <h4>ACN Occupancy</h4>
+                                    <div class="metric-ring-val">95.24%</div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill" style="width: 95.24%"></div></div>
+                                    <span class="metric-ring-desc">R² Validation Score</span>
+                                </div>
+                                <div class="metric-ring-card">
+                                    <h4>ACN Volume</h4>
+                                    <div class="metric-ring-val">80.57%</div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill" style="width: 80.57%"></div></div>
+                                    <span class="metric-ring-desc">R² Validation Score</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 7: Dynamic Tariff Logic -->
+                        <div class="slide-body" id="slide-7">
+                            <h1>Tariff Pricing Engine</h1>
+                            <h2>Surge & Discount Pricing Boundaries</h2>
+                            <div class="slide-split-2">
+                                <div class="slide-bullets">
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-arrow-trend-up" style="color: var(--danger-color);"></i>
+                                        <div><strong>Surge Pricing:</strong> Predicted utilization > 80% increases tariff from ₹15 up to ₹2Cap (capped at ₹25/kWh) to encourage shifting.</div>
+                                    </div>
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-arrow-trend-down" style="color: var(--primary-color);"></i>
+                                        <div><strong>Discount Pricing:</strong> Predicted utilization < 30% drops tariff down to ₹Floor (₹10/kWh) to incentivize off-peak charging.</div>
+                                    </div>
+                                </div>
+                                <div class="pipeline-card">
+                                    <h3>Price Elasticity of Demand (PED)</h3>
+                                    <p style="font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary);">
+                                        Models customer demand shifts in response to the dynamic price:
+                                    </p>
+                                    <div class="math-formula">
+                                        D_elastic = D_pred * [ 1 - ε * (P_dyn - P_base) / P_base ]
+                                    </div>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); font-style: italic;">
+                                        The Monitoring Agent adaptively tunes the ε coefficient across episodes to prevent revenue loss.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 8: Closed-Loop Feedback -->
+                        <div class="slide-body" id="slide-8">
+                            <h1>Closed-Loop Feedback & Outcomes</h1>
+                            <h2>Monitoring Agent Learning & Grid Outcomes</h2>
+                            <div class="slide-split-2">
+                                <div class="slide-bullets">
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-ranking-stars"></i>
+                                        <div><strong>Off-Peak Valley Uplift:</strong> +2.09% increase in off-peak grid load.</div>
+                                    </div>
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                        <div><strong>Stable Grid Load:</strong> Shaves peak charging congestion by up to 15.4%.</div>
+                                    </div>
+                                    <div class="slide-bullet">
+                                        <i class="fa-solid fa-chart-line"></i>
+                                        <div><strong>Revenue Protection:</strong> Automatically lowers elasticity parameter bounds to defend station profits.</div>
+                                    </div>
+                                </div>
+                                <div class="pipeline-card">
+                                    <h3><i class="fa-solid fa-shield-halved"></i> Grid Implications</h3>
+                                    <div class="slide-bullets" style="margin-top: 0.5rem;">
+                                        <div class="slide-bullet secondary"><i class="fa-solid fa-circle-check"></i> Shaving peak demand reduces utility transformer failure risks.</div>
+                                        <div class="slide-bullet secondary"><i class="fa-solid fa-circle-check"></i> Charging discount hours can map directly to clean solar generation peaks.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slides Footer Nav Controls -->
+                        <div class="slide-footer">
+                            <span class="slide-counter" id="slide-counter">Slide 1 of 8</span>
+                            <div class="slide-indicator-dots" id="slide-indicator-dots">
+                                <!-- Dots will be dynamically generated by JS -->
+                            </div>
+                            <div class="slide-nav-buttons">
+                                <button class="slide-player-btn" id="prev-slide-btn" onclick="changeSlide(-1)" disabled>
+                                    <i class="fa-solid fa-arrow-left"></i> Previous
+                                </button>
+                                <button class="slide-player-btn" id="next-slide-btn" onclick="changeSlide(1)">
+                                    Next <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pane 3: Simulation Console -->
+            <section id="pane-simulation" class="content-pane">
+                <h1 class="view-title">Live Simulation Console</h1>
+                <p class="view-subtitle">Interact with pricing bounds and elasticity models to evaluate real-time grid response.</p>
+                
+                <div class="sim-grid">
+                    
+                    <!-- Left Sidebar Slider Controls -->
+                    <div class="sim-sidebar">
+                        <h3><i class="fa-solid fa-sliders"></i> Simulation Parameters</h3>
+                        
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span class="slider-label">Dataset profile</span>
+                            </div>
+                            <select id="sim-dataset" onchange="loadDatasetData()" style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); color: #fff; padding: 0.6rem; border-radius: 8px; font-family: var(--font-inter); outline: none;">
+                                <option value="urbanev">Shenzhen UrbanEV (Public Grid)</option>
+                                <option value="acn">Caltech ACN-Data (Workplace)</option>
+                            </select>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span class="slider-label">Baseline Price</span>
+                                <span class="slider-val-bubble" id="val-base-price">₹15.00</span>
+                            </div>
+                            <input type="range" id="sim-base-price" class="premium-slider" value="15" min="5" max="50" oninput="updateSliderBubble('base-price', '₹' + parseFloat(this.value).toFixed(2))">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span class="slider-label">Max Surge Price</span>
+                                <span class="slider-val-bubble" id="val-max-price">₹25.00</span>
+                            </div>
+                            <input type="range" id="sim-max-price" class="premium-slider" value="25" min="15" max="100" oninput="updateSliderBubble('max-price', '₹' + parseFloat(this.value).toFixed(2))">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span class="slider-label">Min Discount Price</span>
+                                <span class="slider-val-bubble" id="val-min-price">₹10.00</span>
+                            </div>
+                            <input type="range" id="sim-min-price" class="premium-slider" value="10" min="2" max="30" oninput="updateSliderBubble('min-price', '₹' + parseFloat(this.value).toFixed(2))">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span class="slider-label">Price Elasticity Coefficient (ε)</span>
+                                <span class="slider-val-bubble" id="val-elasticity">0.25</span>
+                            </div>
+                            <input type="range" id="sim-elasticity" class="premium-slider" value="0.25" step="0.05" min="0.05" max="1.0" oninput="updateSliderBubble('elasticity', parseFloat(this.value).toFixed(2))">
+                        </div>
+
+                        <button class="sim-btn-primary" onclick="triggerSimulation()">
+                            <i class="fa-solid fa-play"></i> Run Simulation
+                        </button>
+                    </div>
+
+                    <!-- Right Results Section -->
+                    <div class="sim-results">
+                        
+                        <!-- KPIs Scoreboard -->
+                        <div class="kpi-row">
+                            <div class="kpi-card">
+                                <div class="kpi-header">
+                                    <span class="kpi-title">Revenue Gain</span>
+                                    <div class="kpi-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                                </div>
+                                <div>
+                                    <div class="kpi-value" id="metric-rev-gain">-0.00%</div>
+                                    <span class="metric-sub" id="metric-rev-sub">vs baseline</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card blue">
+                                <div class="kpi-header">
+                                    <span class="kpi-title">Peak Queue Reduction</span>
+                                    <div class="kpi-icon"><i class="fa-solid fa-arrow-down-long"></i></div>
+                                </div>
+                                <div>
+                                    <div class="kpi-value" id="metric-queue-red">0.00%</div>
+                                    <span class="metric-sub" id="metric-queue-sub">waiting time drop</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card purple">
+                                <div class="kpi-header">
+                                    <span class="kpi-title">Off-Peak Uplift</span>
+                                    <div class="kpi-icon"><i class="fa-solid fa-arrow-up-long"></i></div>
+                                </div>
+                                <div>
+                                    <div class="kpi-value" id="metric-offpeak-uplift">0.00%</div>
+                                    <span class="metric-sub" id="metric-offpeak-sub">low-demand use</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-header">
+                                    <span class="kpi-title">Pricing Efficiency</span>
+                                    <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                                </div>
+                                <div>
+                                    <div class="kpi-value" id="metric-efficiency">₹15.00</div>
+                                    <span class="metric-sub" id="metric-efficiency-sub">revenue per kWh</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Agent Thoughts Console (Terminal) -->
+                        <div class="agent-terminal">
+                            <div class="terminal-header">
+                                <div class="terminal-title">
+                                    <i class="fa-solid fa-terminal"></i> LIVE AGENT LOGS - CLOSED LOOP EPISODE FEED
+                                </div>
+                                <div class="terminal-dots">
+                                    <span class="terminal-dot red"></span>
+                                    <span class="terminal-dot yellow"></span>
+                                    <span class="terminal-dot green"></span>
+                                </div>
+                            </div>
+                            <div class="terminal-body" id="agent-terminal-logs">
+                                <div class="terminal-line system">Waiting for simulation run... Click 'Run Simulation' to start.</div>
+                            </div>
+                        </div>
+
+                        <!-- Double Chart View -->
+                        <div class="charts-double-row">
+                            <div class="chart-card">
+                                <h4><i class="fa-solid fa-chart-area" style="color: var(--secondary-color);"></i> Occupancy Profile: Before vs. After</h4>
+                                <div class="chart-wrapper">
+                                    <canvas id="sim-demand-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <h4><i class="fa-solid fa-indian-rupee-sign" style="color: var(--accent-color);"></i> Dynamic Tariff Schedule (₹/kWh)</h4>
+                                <div class="chart-wrapper">
+                                    <canvas id="sim-tariff-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Table feedback history -->
+                        <div class="logs-table-card">
+                            <h4><i class="fa-solid fa-table-list" style="color: var(--primary-color);"></i> Episode Learning Feedback Logs</h4>
+                            <div class="table-responsive">
+                                <table class="premium-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Episode Day</th>
+                                            <th>Elasticity (ε)</th>
+                                            <th>Revenue Gain (%)</th>
+                                            <th>Queue Shaved (%)</th>
+                                            <th>Off-Peak Uplift (%)</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sim-feedback-table-body">
+                                        <tr>
+                                            <td colspan="6" style="text-align: center; color: var(--text-muted);">No simulation run.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pane 4: Model Insights Details -->
+            <section id="pane-insights" class="content-pane">
+                <h1 class="view-title">Machine Learning Model Insights</h1>
+                <p class="view-subtitle">Under the hood of the Demand Prediction Regressors</p>
+                
+                <div class="insights-grid">
+                    <div class="glass-card">
+                        <h2>LightGBM Forecasting Regressor</h2>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+                            The Demand Prediction Agent employs LightGBM, a highly efficient gradient boosting framework that uses tree-based learning algorithms. We train models on hourly datasets to predict active charger occupancy and total volume load simultaneously.
+                        </p>
+                        
+                        <h3 style="font-size: 1.1rem; color: var(--secondary-color); margin-bottom: 1rem;"><i class="fa-solid fa-ranking-stars"></i> Feature Importance (Shapley Values)</h3>
+                        <div class="importance-row">
+                            <div class="importance-bar-group">
+                                <div class="importance-bar-info">
+                                    <span class="importance-bar-label">Lagged Occupancy (1-hour)</span>
+                                    <span class="importance-bar-val">42.5%</span>
+                                </div>
+                                <div class="importance-bar-outer"><div class="importance-bar-inner" style="width: 42.5%"></div></div>
+                            </div>
+                            <div class="importance-bar-group">
+                                <div class="importance-bar-info">
+                                    <span class="importance-bar-label">Hour of Day (Temporal)</span>
+                                    <span class="importance-bar-val">28.4%</span>
+                                </div>
+                                <div class="importance-bar-outer"><div class="importance-bar-inner" style="width: 28.4%"></div></div>
+                            </div>
+                            <div class="importance-bar-group">
+                                <div class="importance-bar-info">
+                                    <span class="importance-bar-label">Rolling Occupancy Mean (3-hour)</span>
+                                    <span class="importance-bar-val">15.2%</span>
+                                </div>
+                                <div class="importance-bar-outer"><div class="importance-bar-inner" style="width: 15.2%"></div></div>
+                            </div>
+                            <div class="importance-bar-group">
+                                <div class="importance-bar-info">
+                                    <span class="importance-bar-label">Weekend Indicator (Categorical)</span>
+                                    <span class="importance-bar-val">8.9%</span>
+                                </div>
+                                <div class="importance-bar-outer"><div class="importance-bar-inner" style="width: 8.9%"></div></div>
+                            </div>
+                            <div class="importance-bar-group">
+                                <div class="importance-bar-info">
+                                    <span class="importance-bar-label">Lagged Occupancy (24-hour)</span>
+                                    <span class="importance-bar-val">5.0%</span>
+                                </div>
+                                <div class="importance-bar-outer"><div class="importance-bar-inner" style="width: 5.0%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-scale-balanced" style="color: var(--primary-color);"></i> INR Price Normalization</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                                The Caltech ACN (US Dollars) and Shenzhen UrbanEV (Yuan) raw monetary units are converted and scaled to Indian Rupee (₹) equivalents. We apply a uniform multiplier of 15.0 to establish a standardized baseline cost of ₹15.00/kWh, aligning the optimization feedback with realistic Indian grid pricing.
+                            </p>
+                        </div>
+                        
+                        <div style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem;">
+                            <h3 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-server" style="color: var(--secondary-color);"></i> Train / Test Data Splits</h3>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.4rem;">
+                                <div><strong>ACN Sessions:</strong> 30,000+ business park events</div>
+                                <div><strong>UrbanEV Piles:</strong> 24,798 public grid chargers</div>
+                                <div><strong>Matrix Rows:</strong> 2.13 Million reshaped data points</div>
+                                <div><strong>Validation Strategy:</strong> Time-based split (80% train, 20% validation)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+    </div>
+
+    <script src="main.js?v=2.1"></script>
+</body>
+</html>
